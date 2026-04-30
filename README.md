@@ -144,3 +144,4 @@ The backend filters food items by diet preference, then runs two planners:
 
 Selected foods are then distributed across meals so protein is reasonably balanced throughout the day.
 # Smart-MealPlanner
+# SmartMealPlanner
