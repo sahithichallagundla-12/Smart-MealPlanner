@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Meal Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="intro">
+      <p class="eyebrow">Daily nutrition optimizer</p>
+      <h1>Smart Meal Planner</h1>
+      <p class="subtitle">Build a full-day meal plan that maximizes protein without crossing your budget or daily calorie limit.</p>
+    </section>
+
+    <section class="planner-grid">
+      <aside class="panel input-panel">
+        <div class="panel-heading">
+          <span class="marker"></span>
+          <div>
+            <h2>Plan Settings</h2>
+            <p>Choose daily limits, meal count, and food preference.</p>
+          </div>
+        </div>
+
+        <form id="plannerForm">
+          <label for="budget">Daily budget in rupees</label>
+          <input id="budget" name="budget" type="number" min="1" placeholder="350" required>
+
+          <label for="mealCount">Meals per day</label>
+          <input id="mealCount" name="mealCount" type="number" min="1" max="6" value="3" required>
+
+          <label for="maxCalories">Daily max calories in kcal</label>
+          <input id="maxCalories" name="maxCalories" type="number" min="1" placeholder="1400" required>
+
+          <label for="foodType">Food type</label>
+          <select id="foodType" name="foodType">
+            <option value="all">All foods</option>
+            <option value="veg">Veg</option>
+            <option value="non-veg">Non-veg</option>
+          </select>
+
+          <button type="submit" id="generateButton">Generate Meal Plan</button>
+        </form>
+
+        <div class="dataset-note">
+          <strong>Dataset:</strong> 42 foods with serving quantity, cost, protein, kcal, and diet type.
+        </div>
+      </aside>
+
+      <section class="results-area">
+        <div id="emptyState" class="empty-state">
+          <h2>Results will appear here</h2>
+          <p>Try budget 350, 3 meals, and 1400 kcal to compare greedy selection with the optimized DP plan.</p>
+        </div>
+
+        <div id="results" class="results hidden">
+          <div id="summaryStrip" class="summary-strip"></div>
+          <div id="difference" class="difference"></div>
+
+          <div class="result-cards">
+            <article class="panel result-card">
+              <div class="card-title-row">
+                <h2>Greedy Result</h2>
+                <span>Protein / Cost</span>
+              </div>
+              <div id="greedyMeals" class="meal-list"></div>
+            </article>
+
+            <article class="panel result-card best-card">
+              <div class="card-title-row">
+                <h2>DP Result</h2>
+                <span>Best</span>
+              </div>
+              <div id="dpMeals" class="meal-list"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
